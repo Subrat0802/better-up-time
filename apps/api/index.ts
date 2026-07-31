@@ -10,7 +10,7 @@ app.get("/", (req, res) => {
 
 app.get("/users", async (req, res) => {
   try {
-    const users = await db.user.findMany();
+    const users = await db.website.findMany();
     res.json(users);
   } catch (error) {
     res.status(500).json({ error: "Failed to fetch users" });
@@ -19,12 +19,18 @@ app.get("/users", async (req, res) => {
 
 app.post("/website", (req, res) => {
   // Handle website creation
+  db.website.create({
+    data: {
+      url: req.body.url,
+      timeAdded: Date.now().toString()
+    }
+  })
 });
 
-app.post("/status/:websiteId", (req, res) => {
+app.post("/status/:website_id", (req, res) => {
   // Handle status check
 });
 
-app.listen(3000, () => {
+app.listen(3002, () => {
   console.log("Server is running at port 3000");
 });
